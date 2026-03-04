@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Color Detection App</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".png,.jpg,.jpeg" required>
+            <button type="submit">Upload and Analyze</button>
+        </form>
+
+        {% if results %}
+        <div class="results">
+            <h2>Results</h2>
+            <div class="image-container">
+                <img src="{{ image_url }}" alt="Uploaded Image">
+            </div>
+            <div class="color-palette">
+                {% for result in results %}
+                <div class="color-box" style="background-color: rgb({{ result.rgb[0] }}, {{ result.rgb[1] }}, {{ result.rgb[2] }});">
+                    <span>{{ result.name }}</span>
+                    <span>{{ result.percentage }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
